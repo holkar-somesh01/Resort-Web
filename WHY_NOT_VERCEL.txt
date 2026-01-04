@@ -1,0 +1,36 @@
+Why Vercel, Netlify, and Render are difficult for this project
+============================================================
+
+Your project uses:
+1. **PHP** (Server-side language)
+2. **MySQL** (Database)
+3. **Local File Uploads** (Saving images to the `uploads/` folder)
+
+VERCEL & NETLIFY:
+-----------------
+- These platforms are designed for **Static Sites** (HTML/React/Vue).
+- They **do not** have a built-in PHP server.
+- They **do not** have a built-in MySQL database.
+- **Critical Issue**: They have "read-only" file systems. This means your "Add Recipe" feature would **fail** because the server cannot save new images to the `uploads` folder permanently. To use Vercel, you would need to rewrite your code to upload images to an external service like AWS S3 or Cloudinary.
+
+RENDER:
+-------
+- Render *can* run PHP, but it is complex. You would need to create a `Dockerfile`.
+- **Critical Issue**: Like Vercel, the file system on the free tier is ephemeral. If the server restarts (which happens often), **all your uploaded recipe images would be deleted**.
+- You would also need to pay for a managed MySQL database, as Render's free tier for databases is for PostgreSQL (not MySQL) and expires after 90 days.
+
+THE SOLUTION: USE "PHP SHARED HOSTING"
+======================================
+Since your app is built with standard PHP/MySQL, it runs best on traditional hosting. 
+This is the only way to keep your **File Uploads** and **Database** working without rewriting code.
+
+RECOMMENDED FREE OPTION: **InfinityFree** (or 000webhost)
+---------------------------------------------------------
+It completely supports:
+✅ PHP
+✅ MySQL Database
+✅ Persistent File Uploads (Your images won't vanish)
+✅ It is Free
+
+**Instructions to deploy are in the `README_DEPLOY.txt` file.**
+Please follow those steps to get your site live easily.
